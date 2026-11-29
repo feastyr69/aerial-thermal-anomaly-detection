@@ -1,7 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root { font-family:'DM Sans',sans-serif; color:#edf2f0; background:#0b100e; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; --bg:#0b100e; --line:#29342e; --muted:#94a198; --mono:'DM Mono',monospace; }
-* { box-sizing:border-box; }
-body { margin:0; min-width:320px; min-height:100vh; }
-button,input { font:inherit; }
-button:focus-visible,input:focus-visible,a:focus-visible,.file-picker:focus-within .browse-button { outline:2px solid #d2e69f; outline-offset:3px; }
-::selection { color:#0a0d0c; background:#c4e879; }
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+:root {
+  font-family: 'Source Sans 3', sans-serif;
+  color: #182638;
+  background: #f3f6f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #f3f6f9;
+  --panel: #ffffff;
+  --line: #d7e0e8;
+  --muted: #526477;
+  --navy: #17334d;
+  --blue: #1769aa;
+  --green: #197451;
+  --mono: 'Source Sans 3', sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible, .file-picker:focus-within .browse-button { outline: 3px solid #3b82b8; outline-offset: 3px; }
+::selection { color: #fff; background: #1769aa; }
