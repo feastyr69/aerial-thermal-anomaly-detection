@@ -205,73 +205,86 @@ function App() {
   }
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Thermal Vision home">
-          <span className="brand-mark" aria-hidden="true">T</span>
-          <span>THERMAL<span className="brand-muted">VISION</span></span>
+    <main className="facility-app" id="top">
+      <aside className="sidebar">
+        <a className="brand" href="#top" aria-label="Border facility dashboard home">
+          <span className="brand-mark" aria-hidden="true"><ShieldIcon /></span>
+          <span className="brand-copy"><strong>FIELD<span>GUARD</span></strong><small>BORDER FACILITY</small></span>
         </a>
-        <div className={`system-state state-${apiStatus}`}><span className="state-dot" /> {apiStatus === 'ready' ? 'MODEL READY' : apiStatus === 'checking' ? 'CONNECTING' : 'API OFFLINE'}</div>
-      </header>
+        <div className="sidebar-rule" />
+        <p className="nav-caption">OPERATIONS</p>
+        <nav className="facility-nav" aria-label="Facility sections">
+          <a className="nav-item active" href="#facility"><NavIcon kind="overview" />Facility overview</a>
+          <a className="nav-item" href="#video-review"><NavIcon kind="video" />Video review</a>
+          <span className="nav-item disabled" aria-disabled="true"><NavIcon kind="camera" />Surveillance <small>SOON</small></span>
+          <span className="nav-item disabled" aria-disabled="true"><NavIcon kind="alert" />Incident log <small>SOON</small></span>
+          <span className="nav-item disabled" aria-disabled="true"><NavIcon kind="route" />Patrol coordination <small>SOON</small></span>
+        </nav>
+        <div className="sidebar-bottom"><span className="demo-mark" />Local review console<small>Facility services not connected</small></div>
+      </aside>
 
-      <section className="intro" id="top">
-        <p className="eyebrow">MODEL TEST WORKSPACE <span> / </span> HIT-UAV</p>
-        <h1>Thermal video<br /><em>inference</em></h1>
-        <p className="intro-copy">Upload a clip to inspect YOLO detections frame by frame. The original and annotated videos stay side by side for direct comparison.</p>
-      </section>
+      <div className="workspace">
+        <header className="topbar">
+          <div><span className="topbar-kicker">BORDER FACILITY</span><strong>Operations desk</strong></div>
+          <div className={`system-state state-${apiStatus}`}><span className="state-dot" />{apiStatus === 'ready' ? 'VIDEO REVIEW AVAILABLE' : apiStatus === 'checking' ? 'CHECKING VIDEO REVIEW' : 'VIDEO REVIEW UNAVAILABLE'}</div>
+        </header>
 
-      {apiStatus !== 'ready' && <div className={`api-banner api-${apiStatus}`} role="status">{apiMessage}</div>}
+        <section className="welcome" id="facility">
+          <div><p className="eyebrow">DUTY CONSOLE <span>/</span> FACILITY OVERVIEW</p><h1>Good day, <em>operator.</em></h1><p className="welcome-copy">A unified workspace for reviewing border surveillance footage and facility activity.</p></div>
+          <div className="console-badge"><ShieldIcon /><span>LOCAL CONSOLE<small>Not connected to field sensors</small></span></div>
+        </section>
 
-      <form className="control-panel" onSubmit={runInference}>
-        <label className="file-picker">
-          <input type="file" accept="video/*,.mkv,.avi,.mov,.mp4,.webm" onChange={selectVideo} disabled={processing} />
-          <span className="upload-icon" aria-hidden="true">↑</span>
-          <span className="file-copy">
-            <strong>{videoFile ? videoFile.name : 'Choose a video file'}</strong>
-            <small>{videoFile ? `${(videoFile.size / (1024 * 1024)).toFixed(1)} MB · ready to process` : 'MP4, MOV, AVI, MKV, or WebM'}</small>
-          </span>
-          <span className="browse-button">Browse</span>
-        </label>
+        {apiStatus !== 'ready' && <div className={`api-banner api-${apiStatus}`} role="status">{apiMessage}</div>}
 
-        <div className="run-controls">
-          <label className="confidence-control" htmlFor="confidence">
-            <span>CONFIDENCE <strong>{confidence.toFixed(2)}</strong></span>
-            <input
-              id="confidence"
-              type="range"
-              min="0.05"
-              max="0.85"
-              step="0.05"
-              value={confidence}
-              onChange={(event) => setConfidence(Number(event.target.value))}
-              disabled={processing}
-            />
-          </label>
-          <button className="run-button" type="submit" disabled={!videoFile || processing || apiStatus !== 'ready'}>
-            {processing ? <><span className="spinner" /> Processing video</> : apiStatus !== 'ready' ? <>API unavailable</> : <>Run inference <span aria-hidden="true">→</span></>}
-          </button>
-        </div>
-      </form>
+        <section className="facility-cards" aria-label="Facility functions coming soon">
+          <ComingSoonCard title="Sector coverage" icon="overview" copy="Sector map and coverage status will appear here." />
+          <ComingSoonCard title="Camera network" icon="camera" copy="Connected surveillance feeds will appear here." />
+          <ComingSoonCard title="Incident log" icon="alert" copy="Reviewed events and response notes will appear here." />
+          <ComingSoonCard title="Patrol coordination" icon="route" copy="Patrol assignments and team status will appear here." />
+        </section>
 
-      {error && <div className="error-banner" role="alert"><span>!</span>{error}</div>}
+        <section className="video-workspace" id="video-review">
+          <div className="section-heading"><div><p className="eyebrow">AVAILABLE NOW</p><h2>Video review</h2><p>Upload recorded thermal footage to inspect detected people and vehicles.</p></div><span className="availability"><i />READY FOR REVIEW</span></div>
+          <form className="control-panel" onSubmit={runInference}>
+            <label className="file-picker">
+              <input type="file" accept="video/*,.mkv,.avi,.mov,.mp4,.webm" onChange={selectVideo} disabled={processing} />
+              <span className="upload-icon" aria-hidden="true">↑</span>
+              <span className="file-copy"><strong>{videoFile ? videoFile.name : 'Select a patrol video'}</strong><small>{videoFile ? `${(videoFile.size / (1024 * 1024)).toFixed(1)} MB · ready for review` : 'Choose an MP4, MOV, AVI, MKV, or WebM file'}</small></span>
+              <span className="browse-button">Browse files</span>
+            </label>
+            <div className="run-controls">
+              <label className="confidence-control" htmlFor="confidence"><span>DETECTION SENSITIVITY <strong>{confidence.toFixed(2)}</strong></span><input id="confidence" type="range" min="0.05" max="0.85" step="0.05" value={confidence} onChange={(event) => setConfidence(Number(event.target.value))} disabled={processing} /></label>
+              <button className="run-button" type="submit" disabled={!videoFile || processing || apiStatus !== 'ready'}>{processing ? <><span className="spinner" /> Reviewing footage</> : apiStatus !== 'ready' ? <>Unavailable</> : <>Review video <span aria-hidden="true">→</span></>}</button>
+            </div>
+          </form>
+          {error && <div className="error-banner" role="alert"><span>!</span>{error}</div>}
+          <section className="comparison" aria-label="Uploaded video and detection review">
+            <VideoPanel title="UPLOADED FOOTAGE" status={videoFile ? 'READY' : 'WAITING FOR VIDEO'} src={sourceUrl} />
+            <VideoPanel title="DETECTION REVIEW" status={resultUrl ? 'REVIEW COMPLETE' : processing ? `ANALYZING · ${frameCount} FRAMES` : liveFrameUrl ? 'LIVE REVIEW' : 'AWAITING FOOTAGE'} src={resultUrl} liveFrameUrl={liveFrameUrl} processing={processing} />
+          </section>
+        </section>
 
-      <section className="comparison" aria-label="Video comparison">
-        <VideoPanel title="SOURCE VIDEO" status={videoFile ? 'INPUT' : 'AWAITING VIDEO'} src={sourceUrl} />
-        <VideoPanel
-          title="YOLO INFERENCE"
-          status={resultUrl ? 'ANNOTATED OUTPUT' : processing ? `LIVE · ${frameCount} FRAMES` : liveFrameUrl ? 'LAST LIVE FRAME' : 'OUTPUT'}
-          src={resultUrl}
-          liveFrameUrl={liveFrameUrl}
-          processing={processing}
-        />
-      </section>
-
-      <footer className="footer-note">
-        <span>YOLOv8 · UAVBEST.PT</span>
-        <span>Predictions reflect model output; confidence is adjustable.</span>
-      </footer>
+        <section className="roadmap" aria-label="Planned facility capabilities">
+          <div className="roadmap-heading"><div><p className="eyebrow">PLANNED CAPABILITIES</p><h2>Facility tools coming soon</h2></div><span>NOT YET CONNECTED</span></div>
+          <div className="roadmap-list"><span>Live drone feeds</span><span>Location-based alerts</span><span>Multi-drone coordination</span><span>Edge operation</span><span>Satellite context</span><span>Activity forecasting</span></div>
+        </section>
+        <footer className="footer-note"><span>FIELDGUARD · BORDER FACILITY CONSOLE</span><span>Video review supports recorded footage only in this version.</span></footer>
+      </div>
     </main>
   )
+}
+
+function ComingSoonCard({ title, icon, copy }) {
+  return <article className="facility-card"><div className="facility-card-top"><NavIcon kind={icon} /><span>COMING SOON</span></div><h2>{title}</h2><p>{copy}</p><div className="empty-line"><i /><i /><i /></div></article>
+}
+
+function ShieldIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 6v5.2c0 5.1-3.4 8.5-8 10-4.6-1.5-8-4.9-8-10V6l8-3.2Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg>
+}
+
+function NavIcon({ kind }) {
+  const paths = { overview: 'M3 10.5 12 3l9 7.5V21H3z M9 21v-7h6v7', video: 'M4 5h16v14H4z M10 9l5 3-5 3z', camera: 'M3 8h4l2-3h6l2 3h4v11H3z M12 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6', alert: 'M12 3 22 20H2L12 3z M12 9v5 M12 17h.01', route: 'M4 6h5v5H4z M15 13h5v5h-5z M9 8h3a3 3 0 0 1 3 3v2' }
+  return <svg className="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={paths[kind]} /></svg>
 }
 
 function VideoPanel({ title, status, src, liveFrameUrl = '', processing = false }) {
@@ -279,17 +292,17 @@ function VideoPanel({ title, status, src, liveFrameUrl = '', processing = false 
     <article className="video-panel">
       <div className="panel-heading">
         <h2>{title}</h2>
-        <span className={`panel-status ${src ? 'is-ready' : ''}`}><i />{status}</span>
+        <span className={`panel-status ${src || liveFrameUrl ? 'is-ready' : ''}`}><i />{status}</span>
       </div>
       <div className="video-stage">
         {src ? (
           <video src={src} controls playsInline preload="metadata" />
         ) : liveFrameUrl ? (
-          <img className="live-frame" src={liveFrameUrl} alt="Latest YOLO annotated frame" />
+          <img className="live-frame" src={liveFrameUrl} alt="Latest annotated video frame" />
         ) : (
           <div className="empty-stage">
             {processing ? <span className="large-spinner" /> : <span className="play-symbol" aria-hidden="true">▶</span>}
-            <p>{processing ? 'Running inference on each frame…' : title === 'SOURCE VIDEO' ? 'Select a video to preview it here' : 'Annotated video will appear here'}</p>
+            <p>{processing ? 'Running inference on each frame…' : title === 'UPLOADED FOOTAGE' ? 'Select footage to preview it here' : 'Detection results will appear here'}</p>
           </div>
         )}
       </div>

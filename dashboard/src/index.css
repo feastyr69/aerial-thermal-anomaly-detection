@@ -1,23 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  font-family: 'DM Sans', sans-serif;
-  color: #edf2f0;
-  background: #0a0d0c;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  --bg: #0a0d0c;
-  --panel: #111614;
-  --line: #252d29;
-  --muted: #83908a;
-  --lime: #c4f36a;
-  --mono: 'DM Mono', monospace;
-  font-optical-sizing: auto;
-}
-
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
-button, input { font: inherit; }
-button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-::selection { color: #0a0d0c; background: var(--lime); }
+:root { font-family:'DM Sans',sans-serif; color:#edf2f0; background:#0b100e; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; --bg:#0b100e; --line:#29342e; --muted:#94a198; --mono:'DM Mono',monospace; }
+* { box-sizing:border-box; }
+body { margin:0; min-width:320px; min-height:100vh; }
+button,input { font:inherit; }
+button:focus-visible,input:focus-visible,a:focus-visible,.file-picker:focus-within .browse-button { outline:2px solid #d2e69f; outline-offset:3px; }
+::selection { color:#0a0d0c; background:#c4e879; }
