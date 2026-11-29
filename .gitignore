@@ -18,4 +18,5 @@ thermal-streaming/sample_videos/mock_thermal.mp4
 *.zip
 *.png
 *.avi
+*.webm
 .DS_Store
